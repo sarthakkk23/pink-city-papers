@@ -441,7 +441,7 @@ class Site:
         ex = "".join(f'<li><b><span class="n">{E(num(self.F[i]["value"]))}</span>{E(self.F[i].get("unit", ""))}</b> {E(self.F[i]["headline"])}</li>'
                      for i in self.cfg["findings"]["picker"])
         photos = {"cafes": "coffee", "jewellery": "gem-cutter", "realestate": "city-plain", "textiles": "print-blocks", "handicrafts": "kathputli"}
-        rex = "".join(f'<li><b><span class="n">{E(num(self.RF[i]["value"]))}</span>{E(" " + self.RF[i]["unit"] if self.RF[i].get("unit", "").startswith("in") else self.RF[i].get("unit", ""))}</b> {E(self.RF[i]["label"])}</li>'
+        rex = "".join(f'<li><b><span class="n">{E(num(self.RF[i]["value"]))}</span>{E(" " + self.RF[i]["unit"] if self.RF[i].get("unit", "").startswith("in") else self.RF[i].get("unit", ""))}</b> {E(re.sub(r" \([^)]*\)", "", self.RF[i]["label"]))}</li>'
                       for i in self.ind["realestate"].get("show") or [])
 
         def ans(key, head, body, href, go, hidden=True):
@@ -606,7 +606,7 @@ class Site:
         cards = "".join(f"""<article class="jf-card {tz[n % 3]}" data-n="{n}">
       <p class="fig jf-fig"><span class="n">{E(num(x['value']))}</span><small>{E(unit(x))}</small></p>
       <div class="jf-text"><p class="jf-head">{E(x['headline'])}</p>
-        <p class="small"><b>{E(R['use'])}</b> {E(x.get('use', ''))}</p>
+        <p class="small jf-use"><b>{E(R['use'])}</b> {E(x.get('use', ''))}</p>
         <details class="jf-how"><summary>{E(R['limit'])}</summary><p>{E(x.get('limit', ''))} <a href="{self.estate}/{x['path']}">{E(R['more'])}</a></p></details></div>
     </article>""" for n, x in enumerate(shown))
         found = f"""<section class="board found" aria-labelledby="found-h">

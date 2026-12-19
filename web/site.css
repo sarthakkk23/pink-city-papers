@@ -687,3 +687,6 @@ main p a:not(.btn) { text-decoration-color: color-mix(in srgb, currentColor 40%,
   .m3 .best-list a > span { transition: opacity .25s ease; }
   .m3 .best-list:hover li:not(:hover) a > span { opacity: .45; }
 }
+
+/* the real estate cards: "Use this when" sits apart from the headline */
+.jf-use { margin-top: 14px; max-width: 46ch; }
