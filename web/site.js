@@ -389,7 +389,14 @@
     }
     form.classList.add("sending"); say("Sending…");
     try {
-      await fetch(form.dataset.action, { method: "POST", mode: "no-cors", body: new FormData(form) });   // Google Forms gives no readable reply
+      // picks the Google Form has no option for travel in the question field, so the sheet still shows them
+      const fd = new FormData(form), notes = boxes.filter((b) => b.checked && b.dataset.note).map((b) => b.dataset.note);
+      if (notes.length) {
+        fd.set(qEl.name, [`Also send me: ${notes.join(", ")}.`, qEl.value.trim()].filter(Boolean).join("\n"));
+        const named = boxes.find((b) => b.name);
+        if (named && !boxes.some((b) => b.name && b.checked)) fd.append(named.name, boxes.find((b) => b.dataset.key === "next").value);
+      }
+      await fetch(form.dataset.action, { method: "POST", mode: "no-cors", body: fd });   // Google Forms gives no readable reply
       form.classList.add("done"); say(form.dataset.thanks);
       form.reset();
     } catch { say("That didn't go through. Please try again in a moment."); }
