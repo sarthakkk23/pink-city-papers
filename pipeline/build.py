@@ -626,7 +626,7 @@ class Site:
   <div class="t t-plain s7 words rv"><h2 id="inside-h" class="giant">{E(R['inside_word'])}</h2>{bars}</div>
   {self.photo_tile("hill-houses", "s5 sticky", pre)}
 </section>"""
-        close = self.close_row(pre, R["close_headline"], R["close_text"], "../updates/", R["close_action"], "old-city-bw")
+        close = self.close_row(pre, R["close_headline"], R["close_text"], "../updates/?pick=realestate", R["close_action"], "old-city-bw", pick="realestate")
         return self.page("real-estate/", self.p(R["title"]), self.p(R["description"]), "\n".join([head, questions, found, inside, close]),
                          [{"@type": "WebSite", "name": self.ind["realestate"]["name"], "url": f"{self.estate}/"}])
 
@@ -669,7 +669,12 @@ class Site:
         fn = lambda k, fallback: E(fields.get(k) or fallback)
         no_js = (f'action="{E(sub["action"])}" method="post" target="_blank"' if live_form      # how the form posts without site.js
                  else f'action="{entities("mailto:" + self.au["email"])}" method="post" enctype="text/plain"')
-        picks = "".join(f'<label class="pick"><input type="checkbox" name="{fn("industries", "industries")}" value="{E(v)}" data-key="{k}"{" checked" if k == "cafes" else ""}><span>{E(v)}</span></label>'
+        # A pick the Google Form has no option for (`note_picks`) has no name: site.js writes it into the question field instead,
+        # so the sheet still records it and the form never receives a value it would refuse.
+        notes = set(U.get("note_picks") or [])
+        picks = "".join(f'<label class="pick"><input type="checkbox"'
+                        + (f' data-note="{E(v)}"' if k in notes else f' name="{fn("industries", "industries")}"')
+                        + f' value="{E(v)}" data-key="{k}"{" checked" if k == "cafes" else ""}><span>{E(v)}</span></label>'
                         for k, v in U["picks"].items())
         mail = entities(self.mail)
         body = f"""<section class="board p-head updates" aria-labelledby="h">

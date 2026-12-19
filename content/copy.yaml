@@ -270,12 +270,12 @@ about:
 updates:
   title: "Free updates · {{brand}}"
   description: >-
-    Free updates on WhatsApp: fresh café findings and The Jewellery Paper's figures each month,
-    and a vote on the next industry.
+    Free updates on WhatsApp: fresh café findings and The Jewellery Paper's figures each month, new real estate
+    findings as they land, and a vote on the next industry.
   headline: "Get the findings as they land."
   lede: >-
-    Free, on WhatsApp. Fresh café findings and the jewellery figures each month, and a say in what
-    comes next. Pick what you want.
+    Free, on WhatsApp. Fresh café findings and the jewellery figures each month, new real estate findings as
+    they land, and a say in what comes next. Pick what you want.
   name: "Your name"
   contact: "Your WhatsApp number"
   contact_hint: "Mobile number"
@@ -283,7 +283,9 @@ updates:
   picks:
     cafes: "Cafés"
     jewellery: "Jewellery"
+    realestate: "Real estate"
     next: "The next industry"
+  note_picks: ["realestate"]    # not an option in the Google Form: sent inside the question field instead
   question: "What do you wish you knew about your industry? (optional)"
   question_hint: "A question, a hunch you'd like checked, or the industry you want next"
   send: "Send me the updates"
