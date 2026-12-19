@@ -3,7 +3,8 @@
 The main website for Sarthak Oberoi's Jaipur industry research: the front door that links to every industry site.
 In the wider project folder, read `../GAMEPLAN.md` first.
 
-**Live industry:** [The Café Paper](https://sarthakkk23.github.io/cafe-paper/) · **Next:** jewellery ·
+**Live:** [The Café Paper](https://sarthakkk23.github.io/cafe-paper/) · [The Jewellery Paper](https://sarthakkk23.github.io/jewellery-paper/) ·
+[The Real Estate Paper](https://sarthakkk23.github.io/real-estate-paper/) ·
 **Preview:** https://sarthakkk23.github.io/pink-city-papers/
 
 ## Its job
@@ -33,8 +34,7 @@ web/img/                photographs from Unsplash (credited on each page and on 
 .github/workflows/site.yml   PRs: build + gate. main and site/** branches: + deploy. Twice a week: rebuild
 ```
 
-**Pages:** `/` (the front door: an honest skip-to-it note, a short history of Jaipur, then "Find your trade"), `/cafes/`, `/jewellery/`, `/next/` (the
-candidates and the vote), `/about/` (who, how it's made, photo credits), `/updates/` (sign-up and questions), and a 404.
+**Pages:** `/` (the front door: an honest skip-to-it note, a short history of Jaipur, then "Find your trade"), `/cafes/`, `/jewellery/`, `/real-estate/`, `/about/` (who, how it's made, photo credits), `/updates/` (sign-up and questions), and a 404.
 
 **Where the numbers come from.** None are typed in. At build time `build.py` reads the café index's own published
 file (`<café site>/data/insights.json`) and fills the `{{tokens}}` in the copy from it. The findings shown (in the picker, the home
@@ -43,8 +43,9 @@ rebuilds twice a week, so the front door follows each café refresh without anyo
 finished page and fails if any visible number isn't in that data. The one exception is Jaipur's history: its dates live in
 `content/history.yaml`, each with its source and the quoted sentence, and the gate fails if a date isn't in its own quote.
 
-**Jewellery.** The Jewellery page shows a few of the jewellery index's findings (`show` under jewellery in
-`site.config.yaml`), read from its live `data/insights.json` at each build, the same way as the café figures.
+**Jewellery and real estate.** The Jewellery and Real estate pages each show three of that site's findings (`show`
+under the industry in `site.config.yaml`), read from its live `data/insights.json` at each build, the same way as the
+café figures. The real estate file is written by `scripts/site/insights_json.py` in the private real estate repo.
 
 ## Build locally
 

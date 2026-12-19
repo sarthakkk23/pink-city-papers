@@ -73,6 +73,8 @@ def allowed_numbers(data):
             add_text(f.get("headline", ""))
             add_text(f.get("limit", ""))
             add_text(f.get("how", "") if isinstance(f.get("how"), str) else "")   # the jewellery index's source line
+            add_text(f.get("label", ""))                       # the real estate index's lead-number label
+            add_text(f.get("use", ""))                         # and its "use this when" line
         cap = d["meta"].get("captured_on")
         if cap:
             dd = date.fromisoformat(cap)

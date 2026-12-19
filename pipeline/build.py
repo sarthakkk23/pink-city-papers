@@ -49,10 +49,14 @@ PHOTOS = {
                     "Mohit Mohit", "https://unsplash.com/photos/QkTLv7K_Pe0", 1600, 1607),
     "old-city-bw": ("Jaipur's houses packed rooftop to rooftop, in black and white", "Jaipur, rooftop to rooftop",
                     "Jayanth Muppaneni", "https://unsplash.com/photos/WLmRiVr2E5A", 1600, 1354),
+    "city-plain": ("Jaipur seen from the hills: houses packed across the plain to the far ridges", "Jaipur from the hills",
+                   "Anubhav Arora", "https://unsplash.com/photos/PW6SavNTAyY", 1600, 1282),
+    "hill-houses": ("Flat-roofed houses and temples below brown hills in Jaipur", "Houses below the hills, Jaipur",
+                    "Nina Luong", "https://unsplash.com/photos/0kRSu7-E798", 1600, 1067),
 }
 WIDTHS = {"city-above": (900, 1600, 2400), "pink-bazaar": (900, 1600, 2400)}
 GRADE = {"Strong": 3, "Moderate": 2, "Weak": 1}
-PAGES = ["", "cafes/", "jewellery/", "about/", "updates/"]
+PAGES = ["", "cafes/", "jewellery/", "real-estate/", "about/", "updates/"]
 CURRENT = ' aria-current="page"'
 
 
@@ -153,11 +157,13 @@ class Site:
             self.T[f"history.{k}"] = str(fact["value"])
         self.F = findings(self.data["cafes"])
         self.JF = findings(self.data["jewellery"]) if "jewellery" in self.data else {}
+        self.RF = findings(self.data["realestate"]) if "realestate" in self.data else {}
         self.missing, self.used = [], []
         self.brand, self.au = self.cfg["brand"]["name"], self.cfg["author"]
         self.ind = {i["key"]: i for i in self.cfg["industries"]}
         self.cafe = self.ind["cafes"]["url"]
         self.jewel = self.ind["jewellery"]["url"]
+        self.estate = self.ind["realestate"]["url"]
         self.today = datetime.now(timezone.utc).date().isoformat()
         self.mail = f"mailto:{self.au['email']}?subject={quote(self.au.get('email_subject', self.brand))}"
         for group, ids in self.cfg["findings"].items():
@@ -169,6 +175,9 @@ class Site:
         for fid in self.ind["jewellery"].get("show") or []:
             if fid not in self.JF:
                 raise BuildError(f"industries.jewellery.show: '{fid}' is not in the jewellery site's published findings")
+        for fid in self.ind["realestate"].get("show") or []:
+            if fid not in self.RF:
+                raise BuildError(f"industries.realestate.show: '{fid}' is not in the real estate site's published findings")
 
     # ----- words -----
     def f(self, text):
@@ -367,7 +376,7 @@ class Site:
 
         # ----- the first screen: the promise, the two papers, three live figures, and an honest way down -----
         V = H["hero"]
-        hrefs = {"cafe": f"{self.cafe}/", "jewel": f"{self.jewel}/"}
+        hrefs = {"cafe": f"{self.cafe}/", "jewel": f"{self.jewel}/", "estate": f"{self.estate}/"}
         acts = "".join(f'<a class="btn {"btn-accent" if n == 0 else "btn-ink"}" href="{hrefs.get(h, h)}">{E(t)}</a>' for n, (h, t) in enumerate(V["actions"]))
         figs = "".join(f'<li><span class="hx-n">{self.f(n)}</span><span class="hx-l">{E(l)}</span></li>' for n, l in V["figures"])
         lines = "".join(f'<span class="hx-line" style="--i:{k}"><span>{self.f(t)}</span></span>' for k, t in enumerate(V["lines"]))
@@ -423,14 +432,17 @@ class Site:
         K = H["picker"]
         jewel = self.ind["jewellery"]
         trades = [("cafes", self.ind["cafes"]["short"], f"{self.cafe}/", K["live"], "tone-pink"),
-                  ("jewellery", jewel["short"], f"{self.jewel}/", K["live"], "tone-pink")]
+                  ("jewellery", jewel["short"], f"{self.jewel}/", K["live"], "tone-pink"),
+                  ("realestate", self.ind["realestate"]["short"], f"{self.estate}/", K["live"], "tone-pink")]
         trades.append(("other", K["other"], "updates/", "", "tone-stone2"))
         buttons = "".join(
             f'<a class="trade rv {tone}{" trade-live" if tag == K["live"] else ""}" href="{href}" data-trade="{key}" aria-controls="answer"><span class="trade-name">{E(name)}</span>'
             + (f'<span class="trade-tag">{E(tag)}</span>' if tag else "") + "</a>" for key, name, href, tag, tone in trades)
         ex = "".join(f'<li><b><span class="n">{E(num(self.F[i]["value"]))}</span>{E(self.F[i].get("unit", ""))}</b> {E(self.F[i]["headline"])}</li>'
                      for i in self.cfg["findings"]["picker"])
-        photos = {"cafes": "coffee", "jewellery": "gem-cutter", "textiles": "print-blocks", "handicrafts": "kathputli"}
+        photos = {"cafes": "coffee", "jewellery": "gem-cutter", "realestate": "city-plain", "textiles": "print-blocks", "handicrafts": "kathputli"}
+        rex = "".join(f'<li><b><span class="n">{E(num(self.RF[i]["value"]))}</span>{E(" " + self.RF[i]["unit"] if self.RF[i].get("unit", "").startswith("in") else self.RF[i].get("unit", ""))}</b> {E(self.RF[i]["label"])}</li>'
+                      for i in self.ind["realestate"].get("show") or [])
 
         def ans(key, head, body, href, go, hidden=True):
             ph = photos.get(key)
@@ -440,7 +452,8 @@ class Site:
                     f'<p><a class="btn btn-paper" href="{href}">{E(go)}</a></p></div>{pic}</div>')
 
         answers = [ans("cafes", K["cafes_head"], f'<p>{self.f(K["cafes_text"])}</p><ul class="ans-figs">{ex}</ul>', f"{self.cafe}/", K["cafes_go"], hidden=False),
-                   ans("jewellery", K["jewellery_head"], f'<p>{self.f(K["jewellery_text"])}</p>', f"{self.jewel}/", K["jewellery_go"])]
+                   ans("jewellery", K["jewellery_head"], f'<p>{self.f(K["jewellery_text"])}</p>', f"{self.jewel}/", K["jewellery_go"]),
+                   ans("realestate", K["realestate_head"], f'<p>{self.f(K["realestate_text"])}</p><ul class="ans-figs">{rex}</ul>', "real-estate/", K["realestate_go"])]
         answers.append(ans("other", K["other_head"], f'<p>{self.f(K["other_text"])}</p>', "updates/?pick=next", K["other_go"]))
         picker = f"""<section class="board picker" id="trades" aria-labelledby="trades-h">
   <div class="t t-plain s4 pk-head rv"><h2 id="trades-h">{E(K['headline'])}</h2><p>{self.f(K['lede'])}</p></div>
@@ -567,6 +580,56 @@ class Site:
         close = self.close_row(pre, J["close_headline"], J["close_text"], "../updates/?pick=jewellery", J["close_action"], "textile-stall", pick="jewellery")
         return self.page("jewellery/", self.p(J["title"]), self.p(J["description"]), "\n".join([head, questions, found, pair, close]))
 
+    def realestate(self):
+        """The Real Estate Paper's page: what it answers, three findings one at a time, each with when to use it."""
+        pre, R = "../", self.C["realestate"]
+        head = f"""<section class="board p-head" aria-labelledby="h">
+  <div class="t tone-stone s7 name rv"><h1 id="h">{E(R['headline'])}</h1></div>
+  {self.photo_tile("city-plain", "s5 r2", pre, "(max-width: 760px) 100vw, 42vw", eager=True)}
+  <div class="t t-plain s4 rv"><p class="statement">{self.f(R['statement'])}</p></div>
+  <div class="t t-accent s3 act rv"><div class="act-fig"><p class="fig">{self.f(R['act_num'])}</p><p class="act-cap">{self.f(R['act_cap'])}</p></div>
+    <div class="act-go"><a class="btn btn-paper" href="{self.estate}/">{E(R['action'])}</a><p class="small">{self.f(R['note'])}</p></div></div>
+</section>"""
+        tones = ["s7 tone-blush", "s5 tone-stone", "s5 tone-ink", "s7 tone-pink"]
+        qs = "".join(f'<div class="t q rv {tones[n % 4]}"><p class="q-text">{self.f(q)}</p><p class="small">{self.f(who)}</p></div>'
+                     for n, (q, who) in enumerate(R["questions"]))
+        questions = f"""<section class="board questions" aria-labelledby="q-h">
+  <div class="t t-plain s12 sec-head rv"><h2 id="q-h">{E(R['questions_headline'])}</h2></div>
+  {qs}
+</section>"""
+        shown = [self.RF[fid] for fid in self.ind["realestate"].get("show") or []]
+        tz = ["tone-blush", "tone-pink", "tone-stone"]
+
+        def unit(x):
+            u = x.get("unit", "")
+            return f" {u}" if u and u[0].isalpha() else u
+        cards = "".join(f"""<article class="jf-card {tz[n % 3]}" data-n="{n}">
+      <p class="fig jf-fig"><span class="n">{E(num(x['value']))}</span><small>{E(unit(x))}</small></p>
+      <div class="jf-text"><p class="jf-head">{E(x['headline'])}</p>
+        <p class="small"><b>{E(R['use'])}</b> {E(x.get('use', ''))}</p>
+        <details class="jf-how"><summary>{E(R['limit'])}</summary><p>{E(x.get('limit', ''))} <a href="{self.estate}/{x['path']}">{E(R['more'])}</a></p></details></div>
+    </article>""" for n, x in enumerate(shown))
+        found = f"""<section class="board found" aria-labelledby="found-h">
+  <div class="t t-plain s12 sec-head rv"><h2 id="found-h">{E(R['found_headline'])}</h2><p>{self.f(R['found_lede'])}</p></div>
+  <div class="t s12 jf rv" data-jf>
+    <div class="jf-marks" aria-hidden="true" hidden>{"".join("<i></i>" for _ in shown)}</div>
+    <div class="jf-cards">{cards}</div>
+    <div class="jf-end tone-ink"><p class="jf-say">{self.f(R['end_text'])}</p>
+      <p class="jf-acts"><a class="btn btn-paper" href="{self.estate}/insights/">{E(R['end_go'])}</a><button type="button" class="btn btn-quiet jf-again" hidden>{E(R['again'])}</button></p></div>
+    <p class="jf-nav" hidden><button type="button" class="btn btn-accent jf-next">{E(R['next'])}</button></p>
+  </div>
+</section>""" if shown else ""
+        bars = "".join(f"""<details class="bar-row"{" open" if n == 0 else ""}><summary>{E(t)}</summary>
+      <div class="bar-body"><p>{self.f(d)}</p><p><a class="link" href="{self.estate}/{h}">{E(R['open'])} {E(t)}</a></p></div></details>"""
+                       for n, (h, t, d) in enumerate(R["inside"]))
+        inside = f"""<section class="board inside" aria-labelledby="inside-h">
+  <div class="t t-plain s7 words rv"><h2 id="inside-h" class="giant">{E(R['inside_word'])}</h2>{bars}</div>
+  {self.photo_tile("hill-houses", "s5 sticky", pre)}
+</section>"""
+        close = self.close_row(pre, R["close_headline"], R["close_text"], "../updates/", R["close_action"], "old-city-bw")
+        return self.page("real-estate/", self.p(R["title"]), self.p(R["description"]), "\n".join([head, questions, found, inside, close]),
+                         [{"@type": "WebSite", "name": self.ind["realestate"]["name"], "url": f"{self.estate}/"}])
+
     def about(self):
         pre, A = "../", self.C["about"]
         portrait = (f'<figure class="t t-photo s4 r2 portrait rv"><picture><source type="image/webp" srcset="../img/sarthak-street-400.webp 400w, ../img/sarthak-street-800.webp 800w" sizes="(max-width: 760px) 100vw, 33vw">'
@@ -643,7 +706,7 @@ class Site:
 def build(overrides):
     s = Site(overrides)
     pages = {}
-    for path, fn in zip(PAGES, [s.home, s.cafes, s.jewellery, s.about, s.updates]):
+    for path, fn in zip(PAGES, [s.home, s.cafes, s.jewellery, s.realestate, s.about, s.updates]):
         s.used = []
         pages[path] = fn()
     s.used = []
