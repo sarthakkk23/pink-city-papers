@@ -519,7 +519,6 @@ class Site:
         <p class="gq-verdict" role="status" aria-live="polite"></p>
         <p class="fig"><span class="n">{E(num(x['value']))}</span><small>{E(x.get('unit', ''))}</small></p>
         <p class="fig-cap">{E(x['headline'])}</p>
-        <p class="fd-limit"><b>{E(P['limit'])}</b> {E(x.get('limit', ''))}</p>
         <p class="fd-grade"><span class="ev" data-g="{g}"><i></i><i></i><i></i></span>{E(P['grades'].get(x.get('grade'), ''))} · <a href="{cafe}/insights/#f-{fid}">{E(P['how'])}</a></p>
       </div></article>""")
         marks = "".join('<i></i>' for _ in ids)
@@ -606,8 +605,7 @@ class Site:
         cards = "".join(f"""<article class="jf-card {tz[n % 3]}" data-n="{n}">
       <p class="fig jf-fig"><span class="n">{E(num(x['value']))}</span><small>{E(unit(x))}</small></p>
       <div class="jf-text"><p class="jf-head">{E(x['headline'])}</p>
-        <p class="small jf-use"><b>{E(R['use'])}</b> {E(x.get('use', ''))}</p>
-        <details class="jf-how"><summary>{E(R['limit'])}</summary><p>{E(x.get('limit', ''))} <a href="{self.estate}/{x['path']}">{E(R['more'])}</a></p></details></div>
+        <details class="jf-how"><summary>{E(R['limit'])}</summary><p><b>{E(R['use'])}</b> {E(x.get('use', ''))}</p><p>{E(x.get('limit', ''))} <a href="{self.estate}/{x['path']}">{E(R['more'])}</a></p></details></div>
     </article>""" for n, x in enumerate(shown))
         found = f"""<section class="board found" aria-labelledby="found-h">
   <div class="t t-plain s12 sec-head rv"><h2 id="found-h">{E(R['found_headline'])}</h2><p>{self.f(R['found_lede'])}</p></div>
