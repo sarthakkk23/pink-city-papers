@@ -29,7 +29,7 @@ home:
     headline: "Jaipur was built to trade."
     kicker: "Independent research on Jaipur's businesses"
     lines: ["Jaipur was", "built to *trade.*"]
-    sub: "Free, checked data on what's really happening in the city's trades. Cafés, jewellery and real estate so far, with more to come."
+    sub: "Free, checked numbers on Jaipur's trades: cafés, jewellery and real estate."
     actions:
       - ["cafe", "The Café Paper"]
       - ["jewel", "The Jewellery Paper"]
@@ -38,7 +38,7 @@ home:
       - ["{{cafes.scene.core_cafes}}", "cafés measured"]
       - ["{{cafes.scene.venues_tracked}}", "café listings read"]
       - ["{{jewellery.gold_share}}%", "of the export zone ships gold"]
-    skip: "Or take the long way round: the city's story first, then your trade."
+    skip: "Or start with the city's story."
     skip_go: "Start with the city"
     ticker:
       - "{{cafes.scene.core_cafes}} cafés measured"
@@ -53,61 +53,53 @@ home:
       - "Free. Nothing for sale"
   history:
     headline: "How Jaipur was built to trade."
-    hint: "Four moments. Turn the page and watch the city go up."
+    hint: "Four moments. Tap Next."
     next: "Next"
     back: "Back"
     again: "Start again"
     source: "Every date here is from UNESCO's World Heritage listing of Jaipur City."
     items:
-      - ["{{history.founded}}", "A city on the plain.", "Sawai Jai Singh II and his architect, Vidyadhar, planned Jaipur on flat ground below the Amber hills: a city built for trade, not a hill fort."]
-      - ["{{history.built}}", "Built in four years.", "Most of the streets, squares and royal buildings were finished within four years. Then the king invited traders to come and settle."]
-      - ["Chaupar", "Avenues as markets.", "The main avenues were designed as markets, with uniform shopfronts. Where they cross, the city opens into great squares called chaupars."]
-      - ["{{history.inscribed}}", "Still trading.", "UNESCO made the walled city a World Heritage site, noting it has kept its commercial, artisanal and cooperative traditions to this day."]
+      - ["{{history.founded}}", "A city on the plain.", "Sawai Jai Singh II planned Jaipur on the plain below the Amber hills, for trade."]
+      - ["{{history.built}}", "Built in four years.", "The streets and squares were done in four years. Then traders were invited in."]
+      - ["Chaupar", "Avenues as markets.", "The main avenues were built as markets, opening into squares called chaupars."]
+      - ["{{history.inscribed}}", "Still trading.", "UNESCO listed the walled city, noting its trading traditions live on."]
   bridge:
     headline: "Three centuries on, the traders are still here."
     lead: >-
-      What most of them don't have is the numbers: what customers reward, where the gaps are, what's changing on
-      their street. That's what this is for.
+      What they lack is the numbers. That's what this is for.
   picker:
     headline: "Find your trade."
-    lede: "Pick yours and see what's here for you today."
+    lede: "Pick yours."
     other: "Something else"
     live: "Live"
     soon: "Coming soon"
     cafes_head: "Cafés: live now."
     cafes_text: >-
-      {{cafes.scene.core_cafes}} cafés measured in C-Scheme and Malviya Nagar. Three of the findings:
+      {{cafes.scene.core_cafes}} cafés measured. Three findings:
     cafes_go: "Open The Café Paper"
     jewellery_head: "Jewellery: live now."
     jewellery_text: >-
-      Findings from public records: exports, the US tariff, the emerald trade, and what they
-      mean for makers and shops at home. Plus an owner's playbook, and the figures that moved this month.
+      Exports, the US tariff, emeralds and metal rates, from public records and updated monthly.
     jewellery_go: "Open The Jewellery Paper"
     realestate_head: "Real estate: live now."
     realestate_text: >-
-      Every JDA plot auction read, with RERA's register, circle rates and the home-price index beside it. Three of
-      the findings:
+      Every JDA plot auction, read and checked. Three findings:
     realestate_go: "See what it's found"
     other_head: "Something else?"
     other_text: >-
-      Tell me your trade and the question you'd most like answered about it. The best questions shape what I
-      measure next.
+      Tell me your trade and your biggest question. The best ones decide what I measure next.
     other_go: "Tell me"
   close:
     who: "I'm Sarthak Oberoi, a data analyst who grew up in Jaipur."
     who_more:
       - >-
-        In any market, someone is ahead because they know something the others don't. It rarely sits in the big,
-        obvious numbers. It hides in the part nobody thinks to check: the hour you open, how your listing reads on one
-        app, what a customer mentions in passing.
-      - >-
-        My work is finding that edge and writing it down in plain words, along with where it stops. I run this on my
-        own and keep it free. No platform or business pays to appear.
+        I find the edge hiding in the part nobody checks, and write it down in plain words. Free, and no business
+        pays to appear.
     more: "More about me"
     linkedin: "LinkedIn"
     headline: "Get the findings as they land."
     text: >-
-      Free, on WhatsApp: fresh café and jewellery findings every month, and new real estate findings as they land.
+      Free, on WhatsApp, as new findings land.
     action: "Get free updates"
 
 # ---------------------------------------------------------------- cafés
@@ -118,24 +110,23 @@ cafes:
     what customers reward, where the gaps are, in plain words. Free.
   headline: "The Café Paper."
   statement: >-
-    {{cafes.scene.core_cafes}} cafés in C-Scheme and Malviya Nagar, counted, compared and re-measured every
-    month. Every figure is an aggregate, with its source and its date.
+    {{cafes.scene.core_cafes}} cafés in C-Scheme and Malviya Nagar, counted and compared. Groups only, each figure dated.
   action: "Open The Café Paper"
   act_num: "{{cafes.scene.core_cafes}}"
   act_cap: "cafés measured across C-Scheme and Malviya Nagar."
   updated: "Updated {{cafes.updated}}. Re-measured every month."
   inside_word: "Inside"
   inside:
-    - ["insights/", "Insights", "The findings, each one sentence and one number, with what it means for your café and where it stops."]
-    - ["playbook/", "Playbook", "The most common problems café owners here face, and a practical fix for each, with the maths shown."]
-    - ["location/", "Location check", "Pick any spot and read its five-minute walk: cafés, gaps, and who is around to buy coffee."]
-    - ["your-cafe/", "Your café", "Set your area, type and numbers, and see where you stand. It runs in your browser."]
-    - ["best/", "The best", "The cafés doing it best right now, and what each one did right."]
-    - ["method/", "Method", "The statistics in plain words, what counts as a café, and the data to download."]
+    - ["insights/", "Insights", "Every finding: one number, one sentence."]
+    - ["playbook/", "Playbook", "Common café problems, and a fix for each."]
+    - ["location/", "Location check", "Any spot's five-minute walk: cafés and gaps."]
+    - ["your-cafe/", "Your café", "Your numbers against the area."]
+    - ["best/", "The best", "Cafés doing it best, and what they did."]
+    - ["method/", "Method", "How it's measured, and the data."]
   open: "Open"
   guess:
     headline: "Guess first."
-    lede: "Six findings from The Café Paper. Make your guess, then see the real figure."
+    lede: "Guess, then see the real figure."
     share: "What share"
     more: "How much"
     yours: "Your guess"
@@ -151,7 +142,7 @@ cafes:
     over: "over"
     gap: "You were {d} points {dir}."
     done: "You were within ten points on {n} of {total}."
-    done_more: "There are more findings like these in The Café Paper, each with what it means for your café."
+    done_more: "More like these in The Café Paper."
   findings_headline: "Things I didn't know."
   findings_lede: >-
     Six of the findings, each graded for how far you can lean on it.
@@ -160,7 +151,7 @@ cafes:
   grades: {Strong: "Strong evidence", Moderate: "Moderate evidence", Weak: "Weak evidence"}
   all: "Read every finding"
   close_headline: "Fresh café findings, free."
-  close_text: "Every month on WhatsApp: the newest findings and what they mean for your café."
+  close_text: "Every month, on WhatsApp."
   close_action: "Get free updates"
 
 # ---------------------------------------------------------------- jewellery
@@ -171,28 +162,27 @@ jewellery:
     they mean for makers and shops at home. Updated monthly.
   headline: "Jewellery is live."
   statement: >-
-    Jaipur cuts, sets and ships jewellery to the world. What's happening to that trade is in public data, buried in
-    customs tables and trade reports. I dug through them, checked every figure, and put them in one place.
+    What's happening to Jaipur's jewellery trade, dug out of customs tables and trade reports, and checked.
   action: "Open The Jewellery Paper"
   act_num: "{{jewellery.gold_share}}%"
-  act_cap: "of what Jaipur's export zone ships is gold jewellery. Every figure from a public record, checked."
-  note: "Free. Figures updated each month. Nothing for sale."
+  act_cap: "of Jaipur's export zone shipments are gold jewellery."
+  note: "Free. Updated monthly."
   questions_headline: "What it answers."
   questions:
-    - ["Who took India's silver-jewellery business in America while the tariff was on, and is it coming back?", "For silver exporters"]
-    - ["What's happening to the price of the emerald rough that Jaipur's cutters buy?", "For gem dealers and cutters"]
-    - ["Plain gold or studded, silver or coloured stones: which exports are growing, and which are shrinking?", "For gold makers and exporters"]
-    - ["What do the wedding season, metal prices and visitors mean for shops at home?", "For shops in the city"]
+    - ["Who took India's US silver business during the tariff?", "Silver exporters"]
+    - ["Where is emerald rough heading?", "Gem dealers and cutters"]
+    - ["Which exports are growing, and which are shrinking?", "Gold makers and exporters"]
+    - ["What do weddings, metal rates and visitors mean for my shop?", "Shops in the city"]
   found_headline: "What it's found so far."
-  found_lede: "Three of them, one at a time. Each is read from a public record and checked by separate code."
+  found_lede: "Three of them, one at a time."
   how: "How I know"
   more: "Read it in full"
   next: "Next finding"
-  end_text: "That's three of them. The rest, with their charts, are in The Jewellery Paper. Want to see them?"
+  end_text: "The rest are in The Jewellery Paper."
   end_go: "Yes, take me there"
   again: "Start again"
   close_headline: "Get it each month."
-  close_text: "Leave your WhatsApp number and you'll hear when the jewellery figures update. Nothing else, nothing for sale."
+  close_text: "One message when the figures update. Nothing else."
   close_action: "Get the monthly update"
 
 # ---------------------------------------------------------------- real estate
@@ -203,37 +193,35 @@ realestate:
     circle rates and the home-price index. What they mean for anyone buying, selling or valuing land here.
   headline: "Real estate is live."
   statement: >-
-    Jaipur is a plot city, but the price figures people quote follow homes. I read every plot auction the Jaipur
-    Development Authority published, set them beside RERA's register, the circle rates and the banks' home-price
-    index, and worked every number out twice.
+    Jaipur is a plot city, but the prices people quote follow homes. I read every JDA plot auction to see what land did.
   action: "Open The Real Estate Paper"
   act_num: "{{realestate.land_rise}}%"
-  act_cap: "rise in plot prices at JDA's auctions over six years. Over the same years, banks' values for homes rose {{realestate.homes_rise}}%."
-  note: "Free. Public records only. Nothing for sale."
+  act_cap: "rise in JDA plot prices over six years. Homes: {{realestate.homes_rise}}%."
+  note: "Free. Public records only."
   questions_headline: "What it answers."
   questions:
-    - ["What did land itself do in Jaipur, as against the home prices everyone quotes?", "For land owners and buyers"]
-    - ["Should a big commercial plot carry the same rate per sq m as a small one?", "For developers and valuers"]
-    - ["Plotted colony or apartments: what are new projects in Jaipur district choosing?", "For builders planning a site"]
-    - ["What will stamp duty cost on a deal, now that this year's circle-rate revision has landed?", "For anyone buying or selling"]
+    - ["What did land itself do, against home prices?", "Land owners and buyers"]
+    - ["Does a big plot fetch the same rate per sq m?", "Developers and valuers"]
+    - ["Plotted colony or apartments?", "Builders planning a site"]
+    - ["What will stamp duty cost after this year's revision?", "Anyone buying or selling"]
   found_headline: "What it's found so far."
-  found_lede: "Three of them, one at a time. Each says when to use it, and where it stops."
+  found_lede: "Three of them, one at a time."
   use: "Use this when"
-  limit: "Where it stops"
+  limit: "When to use it, and where it stops"
   more: "Read the finding"
   next: "Next finding"
-  end_text: "That's three of them. The rest, with the tools that use them, are in The Real Estate Paper. Want to see them?"
+  end_text: "The rest, and the tools, are in The Real Estate Paper."
   end_go: "Yes, take me there"
   again: "Start again"
   inside_word: "Inside"
   open: "Open"
   inside:
-    - ["insights/", "Insights", "Every finding, each with when to use it, the number, where it stops and how I know."]
-    - ["tools/", "Tools", "Calculators built on the same checked figures: the all-in cost of a purchase, the stamp-duty base, a JDA comparable carried to another plot. None of them forecasts a price."]
-    - ["playbook/", "Playbook", "Questions clients ask in Jaipur's property trade, like what a plot in a JDA scheme is worth, each worked through with every sum shown."]
-    - ["data/", "Data", "The aggregated tables behind every finding, free to download."]
+    - ["insights/", "Insights", "Every finding, with when to use it."]
+    - ["tools/", "Tools", "Purchase cost, stamp-duty base, a JDA comparable."]
+    - ["playbook/", "Playbook", "Client questions, worked through."]
+    - ["data/", "Data", "The tables behind every finding."]
   close_headline: "Hear when it moves."
-  close_text: "Leave your WhatsApp number and you'll hear when there are new real estate findings. Nothing else, nothing for sale."
+  close_text: "One message when there are new findings. Nothing else."
   close_action: "Get free updates"
 
 # ---------------------------------------------------------------- about
@@ -246,17 +234,11 @@ about:
   paras:
     - "I'm Sarthak Oberoi, a data analyst who grew up in Jaipur. I study how businesses win and lose in markets like this one."
     - >-
-      In any market, someone is ahead because they know something the others don't. It rarely sits in the big,
-      obvious numbers. It hides in the part nobody thinks to check: the hour you open, how your listing reads on one
-      app, what a customer mentions in passing. My work is finding that edge and writing it down in plain words,
-      along with where it stops.
+      I find the edge hiding in the part nobody checks, and write it down in plain words, with where it stops.
     - >-
-      Cafés came first because I was sitting in them anyway, so I may as well count them. Jewellery came next because
-      it's the trade this city is known for around the world. Real estate came third, because nearly every business
-      here starts with a plot, a shop or a lease.
+      Cafés came first, then jewellery, the trade Jaipur is known for, then real estate, where most businesses start.
     - >-
-      I run this on my own and keep it free. No platform or business pays to appear, nothing here is for sale, and
-      no business is ever criticised.
+      I run it alone and keep it free. No business pays to appear, and none is criticised.
   method_headline: "How it's made."
   method:
     - "**Sourced and dated.** Every figure comes from public data, with its source and the date it was collected. A blank beats a guess."
@@ -274,8 +256,7 @@ updates:
     findings as they land, and a vote on the next industry.
   headline: "Get the findings as they land."
   lede: >-
-    Free, on WhatsApp. Fresh café findings and the jewellery figures each month, new real estate findings as
-    they land, and a say in what comes next. Pick what you want.
+    Free, on WhatsApp. Pick what you want.
   name: "Your name"
   contact: "Your WhatsApp number"
   contact_hint: "Mobile number"
@@ -295,8 +276,7 @@ updates:
   thanks_email: "Your email app should open with your details filled in. Press send and you're on the list."
   ask_headline: "Or ask me anything."
   ask_text: >-
-    Running a business here, or planning one? Send me the question you'd most like answered about your industry or
-    your street. The best questions become the next findings.
+    Running a business here? Send me your biggest question. The best ones become findings.
   email: "Email"
   copy: "Copy address"
   linkedin: "LinkedIn"
@@ -308,8 +288,7 @@ footer:
   stay: "Stay in touch"
   soon: "(coming soon)"
   note: >-
-    Independent research, free and open source under the MIT licence. Not affiliated with or endorsed by any
-    platform or business named on the industry sites.
+    Independent and open source (MIT). Not affiliated with any platform or business named.
   photos: "Photographs on this page, from Unsplash:"
 
 not_found:
