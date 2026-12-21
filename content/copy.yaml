@@ -23,7 +23,7 @@ home:
   title: "{{brand}} · Free data on Jaipur's cafés, jewellery and real estate"
   description: >-
     Jaipur was built to trade. Free, independent data for anyone who runs or plans to start a business here:
-    The Café Paper re-measures {{cafes.scene.core_cafes}} cafés every month, The Jewellery Paper follows the
+    The Café Paper re-measures {{cafes.scene.core_cafes}} cafés with each update, The Jewellery Paper follows the
     jewellery trade each month, and The Real Estate Paper reads every JDA plot auction.
   hero:
     headline: "Jaipur was built to trade."
@@ -44,7 +44,7 @@ home:
       - "{{cafes.scene.core_cafes}} cafés measured"
       - "C-Scheme and Malviya Nagar"
       - "{{cafes.scene.venues_tracked}} listings read"
-      - "Re-measured every month"
+      - "Re-measured with each update"
       - "{{jewellery.gold_share}}% of the export zone is gold"
       - "Exports, tariffs, emeralds, gold"
       - "JDA plots up {{realestate.land_rise}}% in six years"
@@ -106,7 +106,7 @@ home:
 cafes:
   title: "The Café Paper · Café data for C-Scheme and Malviya Nagar · {{brand}}"
   description: >-
-    The Café Paper measures {{cafes.scene.core_cafes}} cafés in C-Scheme and Malviya Nagar every month:
+    The Café Paper measures {{cafes.scene.core_cafes}} cafés in C-Scheme and Malviya Nagar, re-measured with each update:
     what customers reward, where the gaps are, in plain words. Free.
   headline: "The Café Paper."
   statement: >-
@@ -114,7 +114,7 @@ cafes:
   action: "Open The Café Paper"
   act_num: "{{cafes.scene.core_cafes}}"
   act_cap: "cafés measured across C-Scheme and Malviya Nagar."
-  updated: "Updated {{cafes.updated}}. Re-measured every month."
+  updated: "Updated {{cafes.updated}}."
   inside_word: "Inside"
   inside:
     - ["insights/", "Insights", "Every finding: one number, one sentence."]
